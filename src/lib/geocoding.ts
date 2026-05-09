@@ -13,20 +13,18 @@ export async function searchPlaces(query: string): Promise<GeoPlace[]> {
   });
   if (!res.ok) return [];
   const data = await res.json();
-  return data.map((item: {
-    display_name: string;
-    lat: string;
-    lon: string;
-    address: Record<string, string>;
-  }) => {
+  const seen = new Set<string>();
+  const results: GeoPlace[] = [];
+
+  for (const item of data as { display_name: string; lat: string; lon: string; address: Record<string, string> }[]) {
     const a = item.address;
     const city = a.city || a.town || a.village || a.hamlet || a.county || a.state;
     const country = a.country;
     const name = city && country ? `${city}, ${country}` : item.display_name;
-    return {
-      name,
-      lat: parseFloat(item.lat),
-      lon: parseFloat(item.lon),
-    };
-  });
+    if (seen.has(name)) continue;
+    seen.add(name);
+    results.push({ name, lat: parseFloat(item.lat), lon: parseFloat(item.lon) });
+  }
+
+  return results;
 }
