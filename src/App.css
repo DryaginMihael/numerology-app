@@ -1,0 +1,76 @@
+.app {
+  min-height: 100vh;
+  position: relative;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.app__bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, var(--bg-grad-1) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, var(--bg-grad-2) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app__main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 40px 80px;
+  transition: margin-left 0.25s ease;
+}
+
+@media (max-width: 640px) {
+  .app__main {
+    margin-left: 0 !important;
+    padding: 72px 16px 48px;
+  }
+  .app__title { font-size: 28px; }
+  .app__desc  { font-size: 14px; }
+}
+
+.app__content {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.app__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.app__icon {
+  font-size: 36px;
+  background: var(--accent-icon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--accent-title);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app__desc {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 400px;
+  line-height: 1.6;
+}

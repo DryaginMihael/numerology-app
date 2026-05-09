@@ -1,0 +1,368 @@
+.natal-page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Form */
+.natal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.natal-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.natal-form__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.natal-form__input {
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-input);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  color-scheme: var(--rdp-color-scheme);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.natal-form__input:focus {
+  border-color: var(--accent);
+  background: var(--bg-input-hover);
+}
+
+.natal-form__input::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* City autocomplete */
+.natal-form__field--city {
+  position: relative;
+}
+
+.natal-form__city-wrap {
+  position: relative;
+}
+
+.natal-form__city-loading {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
+.natal-form__city-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  animation: popoverIn 0.15s ease;
+}
+
+@keyframes popoverIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.natal-form__city-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: background 0.15s;
+  line-height: 1.4;
+}
+
+.natal-form__city-item:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.natal-form__coords {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.natal-form__submit {
+  align-self: flex-start;
+}
+
+.natal-form__submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Result */
+.natal-result {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sections */
+.natal-section {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.natal-section__title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+/* Elements */
+.natal-elements {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.natal-element {
+  flex: 1;
+  min-width: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.natal-element--fire  { background: rgba(217, 79, 79, 0.15); color: #d94f4f; }
+.natal-element--earth { background: rgba(122, 184, 74, 0.15); color: #7ab84a; }
+.natal-element--air   { background: rgba(74, 159, 212, 0.15); color: #4a9fd4; }
+.natal-element--water { background: rgba(74, 184, 154, 0.15); color: #4ab89a; }
+
+.natal-element__name  { font-weight: 600; }
+.natal-element__count { font-size: 22px; font-weight: 700; }
+
+.natal-qualities {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.natal-quality {
+  flex: 1;
+  min-width: 90px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  font-size: 13px;
+}
+
+.natal-quality__name  { color: var(--text-body); }
+.natal-quality__count { font-weight: 700; color: var(--text-primary); }
+
+.natal-dominant-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.natal-interp {
+  font-size: 13px;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Dominant planet */
+.natal-dominant {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg-input);
+}
+
+.natal-dominant__symbol {
+  font-size: 32px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.natal-dominant__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.natal-dominant__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.natal-dominant__reasons {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.natal-dominant__score {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Aspects */
+.natal-aspects {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.natal-aspect-row {
+  display: grid;
+  grid-template-columns: 1fr 20px 100px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  font-size: 13px;
+}
+
+.natal-aspect-planets {
+  color: var(--text-body);
+}
+
+.natal-aspect-glyph {
+  font-size: 16px;
+  text-align: center;
+}
+
+.natal-aspect-type {
+  font-weight: 500;
+}
+
+.natal-aspect-orb {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Planet list */
+
+.natal-planet-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.natal-planet-row {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  font-size: 14px;
+}
+
+.natal-planet-row__main {
+  display: grid;
+  grid-template-columns: 24px 100px 1fr 60px 70px 20px;
+  align-items: center;
+  gap: 8px;
+}
+
+.natal-planet-interp {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.natal-planet-symbol {
+  font-size: 18px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.natal-planet-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.natal-planet-sign {
+  color: var(--text-body);
+}
+
+.natal-planet-deg {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.natal-planet-house {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.natal-planet-retro {
+  color: #ff7eb3;
+  font-size: 12px;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .natal-planet-row__main {
+    grid-template-columns: 22px 80px 1fr 50px;
+  }
+  .natal-planet-row__main .natal-planet-house,
+  .natal-planet-row__main .natal-planet-retro {
+    display: none;
+  }
+  .natal-aspect-row {
+    grid-template-columns: 1fr 20px 80px 1fr 30px;
+    font-size: 12px;
+  }
+}

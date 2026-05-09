@@ -1,0 +1,255 @@
+.zodiac-page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.zodiac-result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.zodiac-result__subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.zodiac-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  animation: cardIn 0.4s ease both;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.zodiac-card__symbol {
+  font-size: 72px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.zodiac-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zodiac-card__name {
+  font-size: 32px;
+  font-weight: 700;
+  background: var(--accent-title);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.zodiac-card__dates {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.zodiac-card__meta {
+  display: flex;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.zodiac-card__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.zodiac-card__meta-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+.zodiac-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  animation: cardIn 0.4s 120ms ease both;
+}
+
+.zodiac-trait {
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.zodiac-desc {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-body);
+  animation: cardIn 0.4s 240ms ease both;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* Aspects grid */
+.zodiac-aspects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  animation: cardIn 0.4s 300ms ease both;
+}
+
+@media (max-width: 540px) {
+  .zodiac-aspects-grid { grid-template-columns: 1fr; }
+}
+
+.zodiac-aspect-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.zodiac-aspect-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zodiac-aspect-card__icon {
+  font-size: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.zodiac-aspect-card__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.zodiac-aspect-card__text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+/* Strengths / weaknesses / compatible row */
+.zodiac-swrow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  animation: cardIn 0.4s 360ms ease both;
+}
+
+@media (max-width: 640px) {
+  .zodiac-swrow { grid-template-columns: 1fr; }
+}
+
+.zodiac-sw-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.zodiac-sw-card__title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.zodiac-sw-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zodiac-sw-item {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.zodiac-sw-item--strength {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.zodiac-sw-item--weakness {
+  background: rgba(249, 115, 22, 0.12);
+  color: #f97316;
+}
+
+.zodiac-compatible-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zodiac-compatible-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.zodiac-compatible-item__icon {
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .zodiac-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .zodiac-card__symbol { font-size: 52px; }
+  .zodiac-card__name   { font-size: 24px; }
+}

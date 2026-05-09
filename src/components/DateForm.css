@@ -1,0 +1,200 @@
+.date-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.date-form__row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.date-form__picker-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.date-form__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-input);
+  background: var(--bg-input);
+  color: var(--text-placeholder);
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  text-align: left;
+}
+
+.date-form__trigger--filled {
+  color: var(--text-primary);
+}
+
+.date-form__trigger--open,
+.date-form__trigger:hover {
+  border-color: var(--accent);
+  background: var(--bg-input-hover);
+}
+
+.date-form__trigger-icon {
+  font-size: 18px;
+}
+
+.date-form__trigger-label {
+  flex: 1;
+}
+
+.date-form__trigger-arrow {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+/* Popover */
+.date-form__popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 100;
+  background: var(--rdp-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: popoverIn 0.15s ease;
+}
+
+@keyframes popoverIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── react-day-picker theme ── */
+.date-form__popover .rdp-root {
+  --rdp-accent-color: var(--accent);
+  --rdp-accent-background-color: var(--accent-soft);
+  --rdp-today-color: var(--accent);
+  --rdp-day-width: 36px;
+  --rdp-day-height: 36px;
+  --rdp-day_button-width: 34px;
+  --rdp-day_button-height: 34px;
+  --rdp-day_button-border-radius: 8px;
+  --rdp-day_button-border: 2px solid transparent;
+  --rdp-selected-border: none;
+  --rdp-outside-opacity: 0.3;
+  --rdp-disabled-opacity: 0.25;
+  --rdp-nav_button-width: 32px;
+  --rdp-nav_button-height: 32px;
+  --rdp-nav-height: 32px;
+
+  color: var(--text-primary);
+  font-size: 14px;
+  color-scheme: var(--rdp-color-scheme);
+}
+
+.date-form__popover .rdp-button_previous,
+.date-form__popover .rdp-button_next {
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.date-form__popover .rdp-button_previous:hover,
+.date-form__popover .rdp-button_next:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.date-form__popover .rdp-chevron {
+  fill: var(--text-secondary);
+}
+
+.date-form__popover .rdp-dropdowns {
+  gap: 8px;
+}
+
+.date-form__popover .rdp-dropdown_root {
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  padding: 0 8px 0 10px;
+  height: 32px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.date-form__popover .rdp-dropdown_root:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.date-form__popover .rdp-caption_label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.date-form__popover .rdp-dropdown_root .rdp-chevron {
+  fill: var(--text-secondary);
+  width: 12px;
+  height: 12px;
+  opacity: 0.7;
+}
+
+.date-form__popover .rdp-weekday {
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.date-form__popover .rdp-day_button {
+  color: var(--text-primary);
+}
+
+.date-form__popover .rdp-day_button:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.date-form__popover .rdp-selected .rdp-day_button {
+  background: var(--accent-btn) !important;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+}
+
+.date-form__popover .rdp-today:not(.rdp-outside) .rdp-day_button {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.date-form__popover .rdp-dropdown:focus-visible ~ .rdp-caption_label {
+  outline: none;
+}
+
+/* Submit button */
+.date-form__button {
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent-btn);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  white-space: nowrap;
+  height: 52px;
+}
+
+.date-form__button:hover { opacity: 0.9; }
+.date-form__button:active { transform: scale(0.98); }
+
+.date-form__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--error);
+}
