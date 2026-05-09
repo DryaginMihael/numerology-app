@@ -8,6 +8,7 @@ import { DOMINANT_PLANET_DESC, ELEMENT_DESC, QUALITY_DESC, PLANET_IN_SIGN } from
 import { searchPlaces } from "../lib/geocoding";
 import type { GeoPlace } from "../lib/geocoding";
 import { ChartWheel } from "./ChartWheel";
+import { ExploreLinks } from "./ExploreLinks";
 import "./NatalChartPage.css";
 
 interface Props {
@@ -260,6 +261,8 @@ export function NatalChartPage({ date, onDateChange }: Props) {
           )}
         </div>
       )}
+
+      {chartData && <ExploreLinks current="/natal" />}
     </div>
   );
 }

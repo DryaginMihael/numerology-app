@@ -1,6 +1,7 @@
 import { DateForm } from "./DateForm";
 import { getZodiacSign } from "../lib/zodiac";
 import { getZodiacAspects } from "../data/zodiacAspects";
+import { ExploreLinks } from "./ExploreLinks";
 import "./ZodiacPage.css";
 
 const SIGN_SYMBOLS: Record<string, string> = {
@@ -124,6 +125,8 @@ export function ZodiacPage({ date, onDateChange }: Props) {
           )}
         </div>
       )}
+
+      {sign && <ExploreLinks current="/zodiac" />}
     </div>
   );
 }
