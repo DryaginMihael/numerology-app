@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Redirect to index with the path encoded as query param
+      const path = location.pathname.replace('/numerology-app', '') || '/';
+      location.replace('/numerology-app/?r=' + encodeURIComponent(path));
+    </script>
+  </head>
+  <body></body>
+</html>

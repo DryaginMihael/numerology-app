@@ -1,26 +1,24 @@
 import { useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import "./Sidebar.css";
 
-export type Section = "numerology" | "zodiac" | "natal";
-
 interface Props {
-  active: Section;
-  onChange: (s: Section) => void;
   collapsed: boolean;
   onCollapse: (v: boolean) => void;
 }
 
-const ITEMS: { id: Section; icon: string; label: string }[] = [
-  { id: "numerology", icon: "✦", label: "Нумерология" },
-  { id: "zodiac",     icon: "☽", label: "Знак зодиака" },
-  { id: "natal",      icon: "⊕", label: "Натальная карта" },
+const ITEMS = [
+  { path: "/numerology", icon: "✦", label: "Нумерология" },
+  { path: "/zodiac",     icon: "☽", label: "Знак зодиака" },
+  { path: "/natal",      icon: "⊕", label: "Натальная карта" },
 ];
 
-export function Sidebar({ active, onChange, collapsed, onCollapse }: Props) {
+export function Sidebar({ collapsed, onCollapse }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
-  function handleMobileNav(id: Section) {
-    onChange(id);
+  function handleMobileNav(path: string) {
+    navigate(path);
     setMenuOpen(false);
   }
 
@@ -30,14 +28,16 @@ export function Sidebar({ active, onChange, collapsed, onCollapse }: Props) {
       <aside className={`sidebar sidebar--desktop ${collapsed ? "sidebar--collapsed" : ""}`}>
         <nav className="sidebar__nav">
           {ITEMS.map((item) => (
-            <div key={item.id} className="sidebar__item-wrap">
-              <button
-                className={`sidebar__item ${active === item.id ? "sidebar__item--active" : ""}`}
-                onClick={() => onChange(item.id)}
+            <div key={item.path} className="sidebar__item-wrap">
+              <NavLink
+                to={item.path}
+                className={({ isActive }) =>
+                  `sidebar__item ${isActive ? "sidebar__item--active" : ""}`
+                }
               >
                 <span className="sidebar__item-icon">{item.icon}</span>
                 <span className="sidebar__item-label">{item.label}</span>
-              </button>
+              </NavLink>
               <div className="sidebar__tooltip">{item.label}</div>
             </div>
           ))}
@@ -69,14 +69,17 @@ export function Sidebar({ active, onChange, collapsed, onCollapse }: Props) {
             <div className="burger__overlay" onClick={() => setMenuOpen(false)} />
             <nav className="burger__menu">
               {ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  className={`burger__item ${active === item.id ? "burger__item--active" : ""}`}
-                  onClick={() => handleMobileNav(item.id)}
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  className={({ isActive }) =>
+                    `burger__item ${isActive ? "burger__item--active" : ""}`
+                  }
+                  onClick={() => handleMobileNav(item.path)}
                 >
                   <span className="burger__item-icon">{item.icon}</span>
                   {item.label}
-                </button>
+                </NavLink>
               ))}
             </nav>
           </>

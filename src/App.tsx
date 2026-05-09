@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { Sidebar } from "./components/Sidebar";
-import type { Section } from "./components/Sidebar";
 import { DateForm } from "./components/DateForm";
 import { Results } from "./components/Results";
 import { ZodiacPage } from "./components/ZodiacPage";
@@ -11,17 +11,18 @@ import type { NumerologyResult } from "./lib/numerology";
 import "./App.css";
 
 export default function App() {
-  const [section, setSection] = useState<Section>("numerology");
   const [collapsed, setCollapsed] = useState(false);
+  const [dark, setDark] = useState(true);
+
   const [date, setDate] = useState<Date | null>(() => {
     const saved = localStorage.getItem("astral_date");
     return saved ? new Date(saved) : null;
   });
+
   const [result, setResult] = useState<NumerologyResult | null>(() => {
     const saved = localStorage.getItem("astral_date");
     return saved ? calculate(new Date(saved)) : null;
   });
-  const [dark, setDark] = useState(true);
 
   function handleToggleTheme() {
     setDark((v) => {
@@ -42,34 +43,33 @@ export default function App() {
   return (
     <div className="app">
       <div className="app__bg" />
-      <Sidebar
-        active={section}
-        onChange={setSection}
-        collapsed={collapsed}
-        onCollapse={setCollapsed}
-      />
+      <Sidebar collapsed={collapsed} onCollapse={setCollapsed} />
       <ThemeToggle dark={dark} onToggle={handleToggleTheme} />
       <div className="app__main" style={{ marginLeft: sidebarWidth }}>
         <main className="app__content">
-          {section === "numerology" && (
-            <>
-              <header className="app__header">
-                <div className="app__icon">✦</div>
-                <h1 className="app__title">Нумерология</h1>
-                <p className="app__desc">
-                  Введите дату рождения — и узнайте что числа говорят о вас
-                </p>
-              </header>
-              <DateForm onSubmit={handleDateChange} initialDate={date} />
-              {result && date && <Results result={result} date={date} />}
-            </>
-          )}
-          {section === "zodiac" && (
-            <ZodiacPage date={date} onDateChange={handleDateChange} />
-          )}
-          {section === "natal" && (
-            <NatalChartPage date={date} onDateChange={handleDateChange} />
-          )}
+          <Routes>
+            <Route path="/" element={<Navigate to="/numerology" replace />} />
+            <Route path="/numerology" element={
+              <>
+                <header className="app__header">
+                  <div className="app__icon">✦</div>
+                  <h1 className="app__title">Нумерология</h1>
+                  <p className="app__desc">
+                    Введите дату рождения — и узнайте что числа говорят о вас
+                  </p>
+                </header>
+                <DateForm onSubmit={handleDateChange} initialDate={date} />
+                {result && date && <Results result={result} date={date} />}
+              </>
+            } />
+            <Route path="/zodiac" element={
+              <ZodiacPage date={date} onDateChange={handleDateChange} />
+            } />
+            <Route path="/natal" element={
+              <NatalChartPage date={date} onDateChange={handleDateChange} />
+            } />
+            <Route path="*" element={<Navigate to="/numerology" replace />} />
+          </Routes>
         </main>
       </div>
     </div>
