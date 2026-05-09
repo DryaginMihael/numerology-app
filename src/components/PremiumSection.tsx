@@ -21,6 +21,12 @@ const FEATURES = [
 
 export function PremiumSection() {
   const [open, setOpen] = useState(true);
+  const [toast, setToast] = useState(false);
+
+  function handleCta() {
+    setToast(true);
+    setTimeout(() => setToast(false), 3000);
+  }
 
   return (
     <div className={`premium ${open ? "premium--open" : ""}`}>
@@ -54,10 +60,16 @@ export function PremiumSection() {
             <p className="premium__cta-text">
               Откройте полный нумерологический портрет — персональный год, совместимость и многое другое.
             </p>
-            <button className="premium__cta-btn">
+            <button className="premium__cta-btn" onClick={handleCta}>
               Получить полный доступ
             </button>
           </div>
+        </div>
+      )}
+
+      {toast && (
+        <div className="premium__toast">
+          🛠 Функционал пока в разработке
         </div>
       )}
     </div>
