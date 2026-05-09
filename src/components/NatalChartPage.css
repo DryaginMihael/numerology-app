@@ -42,6 +42,10 @@
   min-width: 0;
 }
 
+.natal-form__input--time {
+  max-width: 160px;
+}
+
 .natal-form__input:focus {
   border-color: var(--accent);
   background: var(--bg-input-hover);

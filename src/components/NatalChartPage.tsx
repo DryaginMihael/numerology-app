@@ -121,7 +121,7 @@ export function NatalChartPage({ date, onDateChange }: Props) {
           <input
             id="birth-time"
             type="time"
-            className="natal-form__input"
+            className="natal-form__input natal-form__input--time"
             value={time}
             onChange={e => setTime(e.target.value)}
           />
