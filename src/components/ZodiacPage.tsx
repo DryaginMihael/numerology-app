@@ -85,7 +85,7 @@ export function ZodiacPage({ date, onDateChange }: Props) {
                       <span className="zodiac-aspect-card__label">{label}</span>
                     </div>
                     <p className="zodiac-aspect-card__text">
-                      {(aspects as Record<string, string>)[key]}
+                      {(aspects as unknown as Record<string, string>)[key]}
                     </p>
                   </div>
                 ))}

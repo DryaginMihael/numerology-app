@@ -53,16 +53,16 @@ export interface NatalChartData {
 // ── Constants ────────────────────────────────────────────────────────────────
 
 const PLANETS: { name: string; symbol: string; body: Astronomy.Body }[] = [
-  { name: "Солнце",   symbol: "☉", body: "Sun"     },
-  { name: "Луна",     symbol: "☽", body: "Moon"    },
-  { name: "Меркурий", symbol: "☿", body: "Mercury" },
-  { name: "Венера",   symbol: "♀", body: "Venus"   },
-  { name: "Марс",     symbol: "♂", body: "Mars"    },
-  { name: "Юпитер",   symbol: "♃", body: "Jupiter" },
-  { name: "Сатурн",   symbol: "♄", body: "Saturn"  },
-  { name: "Уран",     symbol: "♅", body: "Uranus"  },
-  { name: "Нептун",   symbol: "♆", body: "Neptune" },
-  { name: "Плутон",   symbol: "♇", body: "Pluto"   },
+  { name: "Солнце",   symbol: "☉", body: "Sun"     as Astronomy.Body },
+  { name: "Луна",     symbol: "☽", body: "Moon"    as Astronomy.Body },
+  { name: "Меркурий", symbol: "☿", body: "Mercury" as Astronomy.Body },
+  { name: "Венера",   symbol: "♀", body: "Venus"   as Astronomy.Body },
+  { name: "Марс",     symbol: "♂", body: "Mars"    as Astronomy.Body },
+  { name: "Юпитер",   symbol: "♃", body: "Jupiter" as Astronomy.Body },
+  { name: "Сатурн",   symbol: "♄", body: "Saturn"  as Astronomy.Body },
+  { name: "Уран",     symbol: "♅", body: "Uranus"  as Astronomy.Body },
+  { name: "Нептун",   symbol: "♆", body: "Neptune" as Astronomy.Body },
+  { name: "Плутон",   symbol: "♇", body: "Pluto"   as Astronomy.Body },
 ];
 
 const SIGNS = [
