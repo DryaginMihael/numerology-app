@@ -45,7 +45,7 @@ export function NatalChartPage({ date, onDateChange }: Props) {
       const results = await searchPlaces(q);
       setPlaces(results);
       setLoadingPlaces(false);
-    }, 500);
+    }, 300);
   }, []);
 
   function handleSelectPlace(p: GeoPlace) {
