@@ -49,6 +49,7 @@
   transition: background 0.15s, color 0.15s;
   white-space: nowrap;
   overflow: hidden;
+  text-decoration: none;
 }
 
 .sidebar__item:hover {
@@ -238,6 +239,7 @@
   transition: background 0.15s, color 0.15s;
   width: 100%;
   text-align: left;
+  text-decoration: none;
 }
 
 .burger__item:hover {
