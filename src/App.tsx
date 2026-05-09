@@ -13,8 +13,14 @@ import "./App.css";
 export default function App() {
   const [section, setSection] = useState<Section>("numerology");
   const [collapsed, setCollapsed] = useState(false);
-  const [date, setDate] = useState<Date | null>(null);
-  const [result, setResult] = useState<NumerologyResult | null>(null);
+  const [date, setDate] = useState<Date | null>(() => {
+    const saved = localStorage.getItem("astral_date");
+    return saved ? new Date(saved) : null;
+  });
+  const [result, setResult] = useState<NumerologyResult | null>(() => {
+    const saved = localStorage.getItem("astral_date");
+    return saved ? calculate(new Date(saved)) : null;
+  });
   const [dark, setDark] = useState(true);
 
   function handleToggleTheme() {
@@ -28,6 +34,7 @@ export default function App() {
   function handleDateChange(d: Date) {
     setDate(d);
     setResult(calculate(d));
+    localStorage.setItem("astral_date", d.toISOString());
   }
 
   const sidebarWidth = collapsed ? 56 : 200;
