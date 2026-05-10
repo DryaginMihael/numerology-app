@@ -1,6 +1,5 @@
 import type { NumerologyResult } from "../lib/numerology";
 import { NumberCard } from "./NumberCard";
-import { PremiumSection } from "./PremiumSection";
 import { ExploreLinks } from "./ExploreLinks";
 import "./Results.css";
 
@@ -40,7 +39,7 @@ export function Results({ result, date }: Props) {
         />
       </div>
       <ExploreLinks current="/numerology" />
-      <PremiumSection />
+      {/* <PremiumSection /> */}
     </div>
   );
 }
