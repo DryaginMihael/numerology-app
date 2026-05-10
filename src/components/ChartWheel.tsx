@@ -99,7 +99,7 @@ export function ChartWheel({ data }: Props) {
   const spreadAngles = new Map(sorted.map((p, i) => [p.name, spread[i]]));
 
   return (
-    <svg className="chart-wheel" viewBox="0 0 500 500" width="560" height="560">
+    <svg className="chart-wheel" viewBox="0 0 500 500">
       {/* Outer circle */}
       <circle cx={CX} cy={CY} r={R_OUTER} className="cw-ring" />
       <circle cx={CX} cy={CY} r={R_SIGN_INNER} className="cw-ring" />

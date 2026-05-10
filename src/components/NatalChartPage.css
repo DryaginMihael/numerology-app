@@ -369,6 +369,10 @@
 }
 
 @media (max-width: 640px) {
+  .natal-page { gap: 24px; }
+  .natal-result { gap: 16px; }
+  .natal-section { padding: 16px; }
+
   .natal-planet-row__main {
     grid-template-columns: 22px 80px 1fr 50px;
   }

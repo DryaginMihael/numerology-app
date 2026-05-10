@@ -24,7 +24,7 @@ export function NatalChartPage({ date, onDateChange }: Props) {
   const [loadingPlaces, setLoadingPlaces] = useState(false);
   const [chartData, setChartData] = useState<NatalChartData | null>(null);
   const [calOpen, setCalOpen] = useState(false);
-  const [calMonth, setCalMonth] = useState<Date>(date ?? new Date(1990, 0));
+  const [calMonth, setCalMonth] = useState<Date>(date ?? new Date(2000, 0));
   const calRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);

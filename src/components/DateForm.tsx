@@ -13,7 +13,7 @@ export function DateForm({ onSubmit, initialDate }: Props) {
   const [selected, setSelected] = useState<Date | undefined>(initialDate ?? undefined);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
-  const [month, setMonth] = useState<Date>(initialDate ?? new Date(1990, 0));
+  const [month, setMonth] = useState<Date>(initialDate ?? new Date(2000, 0));
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
