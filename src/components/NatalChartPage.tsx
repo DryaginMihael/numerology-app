@@ -26,6 +26,7 @@ export function NatalChartPage({ date, onDateChange }: Props) {
   const [calOpen, setCalOpen] = useState(false);
   const [calMonth, setCalMonth] = useState<Date>(date ?? new Date(1990, 0));
   const calRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -65,6 +66,7 @@ export function NatalChartPage({ date, onDateChange }: Props) {
     utcDate.setHours(h - utcOffset, m, 0, 0);
     const result = calculateNatalChart(utcDate, selectedPlace.lat, selectedPlace.lon);
     setChartData(result);
+    setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }
 
   const dateLabel = date
@@ -168,7 +170,7 @@ export function NatalChartPage({ date, onDateChange }: Props) {
       </form>
 
       {chartData && (
-        <div className="natal-result">
+        <div className="natal-result" ref={resultRef}>
           <ChartWheel data={chartData} />
 
           {/* Elements & Qualities */}

@@ -225,8 +225,13 @@ const QUALITY_NAMES: Record<string, string> = { cardinal: "Кардинальн�
 
 // ── Dominant planet ───────────────────────────────────────────────────────────
 
+// Transpersonal planets define a generation, not an individual — exclude from dominance
+const TRANSPERSONAL = new Set(["Уран", "Нептун", "Плутон"]);
+
 function calcDominant(planets: PlanetPosition[], aspects: Aspect[], ascSignIndex: number): DominantPlanetInfo {
-  const scores = planets.map(p => {
+  const personal = planets.filter(p => !TRANSPERSONAL.has(p.name));
+
+  const scores = personal.map(p => {
     let score = 0;
     const reasons: string[] = [];
 
@@ -239,7 +244,6 @@ function calcDominant(planets: PlanetPosition[], aspects: Aspect[], ascSignIndex
     if ([1, 4, 7, 10].includes(p.house)) {
       score += 3; reasons.push("угловой дом");
     }
-    // Ruler of ASC sign
     const ascRulers = Object.entries(HOME_SIGNS).filter(([, signs]) => signs.includes(ascSignIndex)).map(([name]) => name);
     if (ascRulers.includes(p.name)) {
       score += 3; reasons.push("управитель асцендента");

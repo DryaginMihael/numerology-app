@@ -264,6 +264,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  overflow-x: auto;
 }
 
 .natal-aspect-row {
@@ -303,6 +304,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow-x: auto;
 }
 
 .natal-planet-row {
@@ -337,10 +339,16 @@
 .natal-planet-name {
   color: var(--text-primary);
   font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .natal-planet-sign {
   color: var(--text-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .natal-planet-deg {
